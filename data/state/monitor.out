@@ -1,0 +1,154 @@
+[monitor] database : /home/hp_mrexpensive/zeek-ids/data/ids.db
+[monitor] log file : /home/hp_mrexpensive/zeek-ids/data/zeek_logs/conn.log
+[monitor] models loaded (62 features)
+[monitor] waiting for connections ... (Ctrl+C to stop)
+
+[monitor] log rotated/truncated - reopening
+  ALERT  172.21.91.133 -> 20.184.175.17:443 [RF=0.85 (mitm)]
+[monitor] processed   1  total conn=1 alerts=1
+[monitor] processed   1  total conn=2 alerts=1
+[monitor] processed   1  total conn=3 alerts=1
+[monitor] processed   1  total conn=4 alerts=1
+[monitor] processed   1  total conn=5 alerts=1
+[monitor] processed   1  total conn=6 alerts=1
+[monitor] processed   1  total conn=7 alerts=1
+[monitor] processed   1  total conn=8 alerts=1
+[monitor] processed   1  total conn=9 alerts=1
+[monitor] processed   1  total conn=10 alerts=1
+[monitor] processed   1  total conn=11 alerts=1
+[monitor] processed   1  total conn=12 alerts=1
+  ALERT  172.21.91.133 -> 140.82.113.22:443 [RF=0.81 (mitm)]
+[monitor] processed   1  total conn=13 alerts=2
+  ALERT  172.21.91.133 -> 172.21.80.1:53 [RF=0.83 (password)]
+[monitor] processed   1  total conn=14 alerts=3
+[monitor] processed   1  total conn=15 alerts=3
+[monitor] processed   1  total conn=16 alerts=3
+[monitor] processed   1  total conn=17 alerts=3
+[monitor] processed   1  total conn=18 alerts=3
+[monitor] processed   1  total conn=19 alerts=3
+[monitor] processed   1  total conn=20 alerts=3
+[monitor] processed   1  total conn=21 alerts=3
+[monitor] processed   1  total conn=22 alerts=3
+[monitor] processed   1  total conn=23 alerts=3
+[monitor] processed   1  total conn=24 alerts=3
+[monitor] processed   1  total conn=25 alerts=3
+[monitor] processed   1  total conn=26 alerts=3
+[monitor] processed   1  total conn=27 alerts=3
+[monitor] processed   1  total conn=28 alerts=3
+[monitor] processed   1  total conn=29 alerts=3
+[monitor] processed   1  total conn=30 alerts=3
+[monitor] processed   1  total conn=31 alerts=3
+[monitor] processed   1  total conn=32 alerts=3
+  ALERT  172.21.91.133 -> 172.21.80.1:53 [RF=0.97 (mitm)]
+[monitor] processed   1  total conn=33 alerts=4
+  ALERT  172.21.91.133 -> 185.125.190.57:123 [IF=1.00]
+[monitor] processed   3  total conn=36 alerts=5
+  ALERT  172.21.91.133 -> 140.82.112.21:443 [RF=0.80 (mitm)]
+[monitor] processed   1  total conn=37 alerts=6
+  ALERT  172.21.91.133 -> 172.21.80.1:53 [RF=0.83 (password)]
+[monitor] processed   1  total conn=38 alerts=7
+[monitor] processed   1  total conn=39 alerts=7
+[monitor] processed   1  total conn=40 alerts=7
+[monitor] processed   1  total conn=41 alerts=7
+  ALERT  172.21.91.133 -> 20.184.175.4:443 [RF=0.74 (mitm)]
+[monitor] processed   1  total conn=42 alerts=8
+[monitor] processed   1  total conn=43 alerts=8
+[monitor] processed   1  total conn=44 alerts=8
+[monitor] processed   1  total conn=45 alerts=8
+[monitor] processed   1  total conn=46 alerts=8
+  ALERT  172.21.91.133 -> 91.189.91.83:80 [RF=1.00 (xss)]
+[monitor] processed   1  total conn=47 alerts=9
+[monitor] processed   1  total conn=48 alerts=9
+  ALERT  172.21.91.133 -> 172.21.80.1:53 [RF=0.96 (mitm)]
+  ALERT  172.21.91.133 -> 91.189.91.82:80 [IF=1.00]
+[monitor] processed   2  total conn=50 alerts=11
+  ALERT  172.21.91.133 -> 91.189.92.24:80 [RF=1.00 (xss) | IF=1.00]
+[monitor] processed   6  total conn=56 alerts=12
+  ALERT  172.21.91.133 -> 172.21.80.1:53 [RF=0.75 (mitm)]
+  ALERT  172.21.91.133 -> 172.21.80.1:53 [RF=0.95 (dos)]
+  ALERT  172.21.91.133 -> 172.21.80.1:53 [RF=0.96 (dos)]
+  ALERT  172.21.91.133 -> 172.21.80.1:53 [RF=0.92 (dos) | IF=1.00]
+  ALERT  172.21.91.133 -> 172.21.80.1:53 [IF=0.96]
+[monitor] processed   5  total conn=61 alerts=17
+  ALERT  172.21.91.133 -> 172.21.80.1:53 [RF=0.98 (mitm)]
+  ALERT  172.21.91.133 -> 172.21.80.1:53 [IF=1.00]
+[monitor] processed   2  total conn=63 alerts=19
+[monitor] processed   1  total conn=64 alerts=19
+[monitor] processed   1  total conn=65 alerts=19
+  ALERT  172.21.91.133 -> 91.189.90.12:80 [IF=1.00]
+  ALERT  172.21.91.133 -> 195.135.223.226:443 [RF=0.72 (mitm)]
+[monitor] processed   3  total conn=68 alerts=21
+[monitor] processed   1  total conn=69 alerts=21
+[monitor] processed   1  total conn=70 alerts=21
+  ALERT  172.21.91.133 -> 172.21.80.1:53 [RF=0.86 (mitm)]
+[monitor] processed   1  total conn=71 alerts=22
+[monitor] processed   1  total conn=72 alerts=22
+[monitor] processed   1  total conn=73 alerts=22
+[monitor] processed   1  total conn=74 alerts=22
+[monitor] processed   1  total conn=75 alerts=22
+[monitor] processed   1  total conn=76 alerts=22
+  ALERT  172.21.91.133 -> 95.100.133.162:80 [RF=1.00 (injection) | IF=1.00]
+[monitor] processed   2  total conn=78 alerts=23
+  ALERT  172.21.80.1 -> 172.21.95.255:137 [IF=1.00]
+[monitor] processed   3  total conn=81 alerts=24
+[monitor] processed   1  total conn=82 alerts=24
+  ALERT  172.21.80.1 -> 224.0.0.251:5353 [IF=1.00]
+[monitor] processed   2  total conn=84 alerts=25
+  ALERT  172.21.91.133 -> 185.125.190.57:123 [IF=1.00]
+[monitor] processed   2  total conn=86 alerts=26
+  ALERT  172.21.91.133 -> 91.189.91.157:123 [RF=0.74 (ransomware)]
+[monitor] processed   1  total conn=87 alerts=27
+  ALERT  172.21.91.133 -> 185.125.190.56:123 [RF=0.74 (ransomware)]
+[monitor] processed   1  total conn=88 alerts=28
+[monitor] processed   1  total conn=89 alerts=28
+  ALERT  fe80::d6ef:2e1f:4e5:1c2a -> ff02::1:135 [IF=1.00]
+[monitor] processed   2  total conn=91 alerts=29
+  ALERT  fe80::d6ef:2e1f:4e5:1c2a -> ff02::16:0 [RF=0.75 (mitm) | IF=1.00]
+[monitor] processed   4  total conn=95 alerts=30
+  ALERT  172.21.91.133 -> 185.125.190.58:123 [IF=1.00]
+[monitor] processed   2  total conn=97 alerts=31
+[monitor] processed   1  total conn=98 alerts=31
+[monitor] processed   1  total conn=99 alerts=31
+  ALERT  172.21.91.133 -> 172.21.80.1:53 [RF=0.74 (mitm)]
+  ALERT  172.21.91.133 -> 172.21.80.1:53 [RF=1.00 (mitm)]
+  ALERT  172.21.91.133 -> 74.151.238.101:443 [RF=0.80 (mitm) | IF=1.00]
+[monitor] processed   4  total conn=103 alerts=34
+  ALERT  172.21.91.133 -> 13.107.5.93:443 [RF=0.86 (mitm) | IF=1.00]
+  ALERT  172.21.91.133 -> 172.21.80.1:53 [RF=0.87 (mitm)]
+  ALERT  172.21.91.133 -> 172.21.80.1:53 [RF=0.96 (mitm)]
+  ALERT  172.21.91.133 -> 172.21.80.1:53 [RF=0.95 (mitm)]
+[monitor] processed   5  total conn=108 alerts=38
+[monitor] processed   1  total conn=109 alerts=38
+[monitor] processed   1  total conn=110 alerts=38
+  ALERT  172.21.91.133 -> 172.21.80.1:53 [RF=0.99 (mitm) | IF=1.00]
+  ALERT  172.21.91.133 -> 172.21.80.1:53 [RF=0.94 (mitm) | IF=0.97]
+[monitor] processed   4  total conn=114 alerts=40
+  ALERT  172.21.91.133 -> 20.184.175.18:443 [RF=0.82 (mitm) | IF=1.00]
+  ALERT  172.21.91.133 -> 172.21.80.1:53 [RF=0.99 (mitm)]
+[monitor] processed   4  total conn=118 alerts=42
+  ALERT  172.21.91.133 -> 172.21.80.1:53 [RF=0.99 (mitm) | IF=1.00]
+  ALERT  172.21.91.133 -> 172.21.80.1:53 [RF=0.98 (mitm) | IF=0.98]
+[monitor] processed   3  total conn=121 alerts=44
+  ALERT  172.21.91.133 -> 172.21.80.1:53 [RF=0.98 (mitm)]
+  ALERT  172.21.91.133 -> 172.21.80.1:53 [RF=0.84 (mitm)]
+  ALERT  172.21.91.133 -> 172.21.80.1:53 [RF=0.99 (mitm)]
+  ALERT  172.21.91.133 -> 20.184.175.18:443 [IF=1.00]
+[monitor] processed   5  total conn=126 alerts=48
+  ALERT  172.21.91.133 -> 140.82.112.22:443 [RF=0.74 (mitm) | IF=1.00]
+[monitor] processed   2  total conn=128 alerts=49
+  ALERT  172.21.91.133 -> 172.21.80.1:53 [IF=1.00]
+  ALERT  172.21.91.133 -> 172.21.80.1:53 [RF=0.77 (mitm)]
+[monitor] processed   3  total conn=131 alerts=51
+  ALERT  172.21.91.133 -> 140.82.113.21:443 [IF=0.90]
+  ALERT  172.21.91.133 -> 140.82.113.21:443 [IF=1.00]
+  ALERT  172.21.91.133 -> 172.21.80.1:53 [RF=0.75 (scanning)]
+[monitor] processed   3  total conn=134 alerts=54
+  ALERT  172.21.91.133 -> 172.21.80.1:53 [RF=0.99 (mitm)]
+  ALERT  172.21.91.133 -> 20.184.175.18:443 [RF=0.81 (mitm) | IF=1.00]
+  ALERT  172.21.91.133 -> 172.21.80.1:53 [RF=0.88 (mitm)]
+[monitor] processed   3  total conn=137 alerts=57
+  ALERT  172.21.91.133 -> 140.82.113.21:443 [IF=1.00]
+[monitor] processed   3  total conn=140 alerts=58
+  ALERT  172.21.91.133 -> 172.21.80.1:53 [RF=0.99 (mitm)]
+  ALERT  172.21.91.133 -> 140.82.121.6:443 [IF=1.00]
+[monitor] processed   4  total conn=144 alerts=60

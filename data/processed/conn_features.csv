@@ -1,0 +1,4 @@
+ts,timestamp_utc,uid,id.orig_h,id.orig_p,id.resp_h,id.resp_p,proto,service,duration,orig_bytes,resp_bytes,conn_state,missed_bytes,orig_pkts,resp_pkts,orig_ip_bytes,resp_ip_bytes
+1795623149.055564,2026-11-25T16:12:29.055564+00:00,CmJ3mS3ZsyUdD0wnpd,172.21.91.133,52643,172.21.80.1,53,udp,dns,0.04432415962219238,112,535,SF,0,2,2,168,591
+1795623150.635695,2026-11-25T16:12:30.635695+00:00,CDGOUd4xFrOhSpw1Ji,172.21.91.133,34962,4.150.223.108,443,tcp,,,,,OTH,0,1,0,91,0
+1795623149.101529,2026-11-25T16:12:29.101529+00:00,C12mUu4z4dmXunPkid,172.21.91.133,36732,140.82.114.22,443,tcp,ssl,1.4911680221557617,24229,6681,SF,0,23,22,25489,7833

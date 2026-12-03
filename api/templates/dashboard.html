@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>NETTADS · Network Traffic Analyzer & Detection System</title>
+  <link rel="stylesheet" href="/static/style.css" />
+  <script src="/static/vendor/chart.umd.min.js"></script>
+</head>
+<body>
+<div class="app">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-logo"><img src="/static/img/nettads-logo.png" alt="NETTADS"></div>
+      <div>
+        <div class="brand-name">NETTADS</div>
+        <div class="brand-sub">ML · NET-IDS</div>
+      </div>
+    </div>
+
+    <nav class="nav">
+      <a class="nav-item active" data-view="overview">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+        <span>Dashboard</span>
+      </a>
+      <a class="nav-item" data-view="alerts">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2 2 20h20L12 2z"/><path d="M12 9v4M12 17h.01"/></svg>
+        <span>Alerts</span>
+      </a>
+      <a class="nav-item" data-view="connections">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        <span>Connections</span>
+      </a>
+      <a class="nav-item" data-view="network">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/></svg>
+        <span>Network</span>
+      </a>
+      <a class="nav-item" data-view="models">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 1v6M12 17v6M4.22 4.22l4.24 4.24M15.54 15.54l4.24 4.24M1 12h6M17 12h6M4.22 19.78l4.24-4.24M15.54 8.46l4.24-4.24"/></svg>
+        <span>Models</span>
+      </a>
+      <a class="nav-item" href="/welcome">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3M12 17h.01"/></svg>
+        <span>About NETTADS</span>
+      </a>
+    </nav>
+
+    <div class="user-pill">
+      <div class="avatar">AM</div>
+      <div class="user-info"><div class="user-name">Admin</div><div class="user-role">SecOps</div></div>
+      <button id="themeBtn" class="theme-toggle" aria-label="Toggle theme" title="Toggle theme">
+        <svg class="icon-sun"  width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+        <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </button>
+    </div>
+  </aside>
+
+  <!-- TOPBAR -->
+  <header class="topbar">
+    <div class="crumb">
+      <span class="crumb-dot"></span>
+      <span class="crumb-ctx">Local Sensor</span>
+      <span class="crumb-sep">/</span>
+      <span class="crumb-page" id="crumbPage">Overview</span>
+    </div>
+    <div class="search">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+      <input id="searchBox" placeholder="Search alerts, IPs, ports..." />
+    </div>
+    <div class="topbar-actions">
+      <span class="status-pill" id="status"><span class="dot"></span><span class="status-text">connecting…</span></span>
+      <div class="notif-wrap" id="notifWrap">
+        <button class="icon-btn" id="notifBtn" title="Notifications">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+          <span class="badge" id="badgeAlerts">0</span>
+        </button>
+        <div class="notif-panel" id="notifPanel">
+          <div class="notif-head">
+            <span class="notif-title">Recent alerts</span>
+            <button class="notif-clear" id="notifClear">Mark as read</button>
+          </div>
+          <div class="notif-list" id="notifList"></div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN -->
+  <main class="main">
+
+    <!-- =============== OVERVIEW =============== -->
+    <section class="view active" data-view="overview">
+      <div class="hero">
+        <div>
+          <h1 class="hero-title">System Overview</h1>
+          <p class="hero-sub">Real-time ML-driven monitoring and threat detection — NETTADS sensor on local interface.</p>
+        </div>
+        <div class="hero-actions">
+          <button id="btnStart"   class="btn btn-primary"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg> Start Monitoring</button>
+          <button id="btnStop"    class="btn btn-ghost" disabled><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="6" y="6" width="12" height="12" rx="2"/></svg> Stop</button>
+          <button id="btnRefresh" class="btn btn-ghost"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 4v6h-6M1 20v-6h6"/><path d="M20.49 9A9 9 0 0 0 5.64 5.64L1 10M3.51 15a9 9 0 0 0 14.85 3.36L23 14"/></svg> Refresh</button>
+        </div>
+      </div>
+
+      <section class="kpis">
+        <article class="kpi">
+          <div class="kpi-top">
+            <div class="kpi-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></div>
+            <span class="kpi-trend" id="trend_conn">—</span>
+          </div>
+          <div class="kpi-label">Total Connections</div>
+          <div class="kpi-value" id="kpi_conn">—</div>
+        </article>
+        <article class="kpi">
+          <div class="kpi-top">
+            <div class="kpi-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></div>
+            <span class="kpi-trend" id="sensor_tag">Idle</span>
+          </div>
+          <div class="kpi-label">Sensor Uptime</div>
+          <div class="kpi-value" id="kpi_uptime">—</div>
+        </article>
+        <article class="kpi">
+          <div class="kpi-top">
+            <div class="kpi-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><path d="M12 9v4M12 17h.01"/></svg></div>
+            <span class="kpi-trend" id="trend_alerts">—</span>
+          </div>
+          <div class="kpi-label">Total Alerts</div>
+          <div class="kpi-value" id="kpi_alerts">—</div>
+        </article>
+        <article class="kpi">
+          <div class="kpi-top">
+            <div class="kpi-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+            <span class="kpi-trend" id="live_tag">—</span>
+          </div>
+          <div class="kpi-label">Active Sources (1h)</div>
+          <div class="kpi-value" id="kpi_sources">—</div>
+        </article>
+      </section>
+
+      <!-- CHART + THREAT MIX -->
+      <section class="row">
+        <article class="panel big">
+          <header class="panel-head">
+            <div><h3 class="panel-title">Alerts Over Time</h3><p class="panel-sub">Alerts per minute across the selected window</p></div>
+            <div class="segmented">
+              <button class="seg active" data-range="60">60m</button>
+              <button class="seg" data-range="30">30m</button>
+              <button class="seg" data-range="10">10m</button>
+            </div>
+          </header>
+          <div class="chart-wrap"><canvas id="chart_time"></canvas></div>
+        </article>
+
+        <article class="panel">
+          <header class="panel-head">
+            <div><h3 class="panel-title">Threat Mix</h3><p class="panel-sub">Alert breakdown by attack type</p></div>
+          </header>
+          <div class="resources">
+            <div class="donut-wrap"><canvas id="chart_types"></canvas></div>
+            <ul class="legend" id="legend_types"></ul>
+          </div>
+          <div class="bandwidth">
+            <div class="bw-head"><span>Detector confidence</span><span class="bw-tag" id="confTag">—</span></div>
+            <div class="bw-bar"><div id="confBar" style="width:0%"></div></div>
+          </div>
+        </article>
+      </section>
+
+      <!-- NEW: LIVE THREAT FEED (streaming console) -->
+      <article class="panel">
+        <header class="panel-head">
+          <div><h3 class="panel-title">Live Threat Feed</h3><p class="panel-sub">Streaming events from the ML detector in real time</p></div>
+          <span class="status-pill" id="feedStatus"><span class="dot"></span><span>paused</span></span>
+        </header>
+        <div class="feed" id="feed"></div>
+      </article>
+
+      <!-- NEW: PROTOCOL MIX + SEVERITY SPLIT -->
+      <section class="row-3">
+        <article class="panel">
+          <header class="panel-head"><div><h3 class="panel-title">Protocol Mix</h3><p class="panel-sub">TCP vs UDP vs ICMP</p></div></header>
+          <div class="chart-wrap" style="height:220px"><canvas id="chart_proto"></canvas></div>
+        </article>
+
+        <article class="panel">
+          <header class="panel-head"><div><h3 class="panel-title">Severity Split</h3><p class="panel-sub">Critical / Warning / Notice</p></div></header>
+          <div class="sev-stats">
+            <div class="sev-cell crit"><div class="label">Critical</div><div class="value" id="sev_crit">0</div><div class="bar"><div id="sev_crit_bar" style="width:0%"></div></div></div>
+            <div class="sev-cell warn"><div class="label">Warning</div><div class="value" id="sev_warn">0</div><div class="bar"><div id="sev_warn_bar" style="width:0%"></div></div></div>
+            <div class="sev-cell info"><div class="label">Notice</div><div class="value" id="sev_info">0</div><div class="bar"><div id="sev_info_bar" style="width:0%"></div></div></div>
+          </div>
+          <div class="sev-spark"><canvas id="chart_sev_spark"></canvas></div>
+        </article>
+
+        <article class="panel">
+          <header class="panel-head"><div><h3 class="panel-title">Traffic Direction</h3><p class="panel-sub">Internal vs External vs Broadcast</p></div></header>
+          <div class="dir-wrap">
+            <div class="dir-item">
+              <div class="dir-label">Internal</div><div class="dir-value" id="dir_internal">0</div>
+              <div class="dir-bar"><div id="dir_internal_bar" style="width:0%"></div></div>
+            </div>
+            <div class="dir-item">
+              <div class="dir-label">External</div><div class="dir-value" id="dir_external">0</div>
+              <div class="dir-bar"><div id="dir_external_bar" style="width:0%"></div></div>
+            </div>
+            <div class="dir-item">
+              <div class="dir-label">Broadcast / Multicast</div><div class="dir-value" id="dir_mcast">0</div>
+              <div class="dir-bar"><div id="dir_mcast_bar" style="width:0%"></div></div>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <!-- RECENT ALERTS -->
+      <article class="panel">
+        <header class="panel-head">
+          <div><h3 class="panel-title">Recent Alerts</h3><p class="panel-sub">Newest first · live updating</p></div>
+          <a class="link" href="#" data-goto="alerts">View all →</a>
+        </header>
+        <div class="table-wrap">
+          <table id="tbl_overview">
+            <thead><tr><th>Status</th><th>Event</th><th>Source → Destination</th><th>Port / Proto</th><th>RF</th><th>IF</th><th>Time</th><th></th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </article>
+    </section>
+
+    <!-- =============== ALERTS =============== -->
+    <section class="view" data-view="alerts">
+      <div class="hero">
+        <div>
+          <h1 class="hero-title">All Alerts</h1>
+          <p class="hero-sub">Complete alert history from the NETTADS detector, newest first.</p>
+        </div>
+        <div class="hero-actions">
+          <a class="btn btn-ghost" href="/api/alerts?limit=500" download="nettads-alerts.json">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
+            Export JSON
+          </a>
+        </div>
+      </div>
+      <article class="panel">
+        <div class="table-wrap">
+          <table id="tbl_alerts">
+            <thead><tr><th>Status</th><th>Event</th><th>Source → Destination</th><th>Port / Proto</th><th>RF</th><th>IF</th><th>Reason</th><th>Time</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </article>
+    </section>
+
+    <!-- =============== CONNECTIONS =============== -->
+    <section class="view" data-view="connections">
+      <div class="hero">
+        <div>
+          <h1 class="hero-title">All Connections</h1>
+          <p class="hero-sub">Every network flow Zeek observed — benign and malicious.</p>
+        </div>
+      </div>
+      <article class="panel">
+        <div class="table-wrap">
+          <table id="tbl_connections">
+            <thead><tr><th>Verdict</th><th>Source → Destination</th><th>Port / Proto</th><th>Service</th><th>State</th><th>Bytes (o/r)</th><th>RF prob</th><th>Time</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </article>
+    </section>
+
+    <!-- =============== NETWORK =============== -->
+    <section class="view" data-view="network">
+      <div class="hero">
+        <div>
+          <h1 class="hero-title">Network Overview</h1>
+          <p class="hero-sub">Top talkers and attack-type distribution across the selected window.</p>
+        </div>
+      </div>
+      <section class="row">
+        <article class="panel big">
+          <header class="panel-head"><div><h3 class="panel-title">Top Source IPs</h3><p class="panel-sub">Most active sources of alerts</p></div></header>
+          <div class="chart-wrap"><canvas id="chart_top"></canvas></div>
+        </article>
+        <article class="panel">
+          <header class="panel-head"><div><h3 class="panel-title">Attack Types</h3><p class="panel-sub">Breakdown of detected attacks</p></div></header>
+          <div class="chart-wrap" style="height:280px"><canvas id="chart_types2"></canvas></div>
+        </article>
+      </section>
+
+      <article class="panel">
+        <header class="panel-head"><div><h3 class="panel-title">Attack Profile</h3><p class="panel-sub">Comparative shape across protocols & severities</p></div></header>
+        <div class="chart-wrap" style="height:320px"><canvas id="chart_radar"></canvas></div>
+      </article>
+
+    <!-- =============== MODELS =============== -->
+    <section class="view" data-view="models">
+      <div class="hero">
+        <div>
+          <h1 class="hero-title">Models</h1>
+          <p class="hero-sub">The machine-learning models powering NETTADS detection.</p>
+        </div>
+      </div>
+      <section class="kpis">
+        <article class="kpi">
+          <div class="kpi-top"><div class="kpi-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18M3 9h18"/></svg></div></div>
+          <div class="kpi-label">Binary Classifier</div>
+          <div class="kpi-value" style="font-size:22px">Attack vs Benign</div>
+          <p class="muted" style="margin-top:12px">Random Forest · 200 trees · class-balanced</p>
+        </article>
+        <article class="kpi">
+          <div class="kpi-top"><div class="kpi-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></div></div>
+          <div class="kpi-label">Multi-class Classifier</div>
+          <div class="kpi-value" style="font-size:22px">9 Attack Types</div>
+          <p class="muted" style="margin-top:12px">Random Forest · 300 trees · trained on ToN_IoT</p>
+        </article>
+        <article class="kpi">
+          <div class="kpi-top"><div class="kpi-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2 2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5M2 12l10 5 10-5"/></svg></div></div>
+          <div class="kpi-label">Anomaly Detector</div>
+          <div class="kpi-value" style="font-size:22px">Isolation Forest</div>
+          <p class="muted" style="margin-top:12px">200 trees · benign-only training</p>
+        </article>
+        <article class="kpi">
+          <div class="kpi-top"><div class="kpi-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg></div></div>
+          <div class="kpi-label">API Reference</div>
+          <div class="kpi-value" style="font-size:22px"><a class="link" href="/docs" target="_blank">Swagger UI →</a></div>
+          <p class="muted" style="margin-top:12px">Interactive FastAPI documentation</p>
+        </article>
+      </section>
+    </section>
+
+  </main>
+</div>
+
+<script src="/static/app.js"></script>
+</body>
+</html>

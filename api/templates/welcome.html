@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>NETTADS · Where Machine Learning Meets Cybersecurity</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/style.css" />
+  <style>
+    .welcome{
+      min-height:100vh; display:flex; flex-direction:column; align-items:center;
+      padding: 48px 24px 64px; max-width:1200px; margin:0 auto; gap:40px;
+    }
+    .wl-nav{width:100%; display:flex; justify-content:space-between; align-items:center}
+    .wl-brand{display:flex; align-items:center; gap:12px}
+    .wl-brand .brand-logo{width:42px; height:42px}
+    .wl-brand .brand-name{font-weight:800; font-size:20px; color:var(--text)}
+    .wl-brand .brand-sub{font-size:11px; letter-spacing:.16em; text-transform:uppercase; color:var(--text-mute); margin-top:3px}
+    .wl-hero{text-align:center; display:flex; flex-direction:column; align-items:center; gap:20px; margin-top:28px}
+    .wl-badge{
+      display:inline-flex; align-items:center; gap:8px;
+      padding:6px 14px; border-radius:999px;
+      background: rgba(199,154,74,.15); color:var(--accent);
+      font-size:12.5px; font-weight:600;
+    }
+    .wl-badge .dot{width:7px;height:7px;border-radius:50%;background:var(--accent)}
+    .wl-title{
+      font-size: clamp(36px, 6vw, 60px);
+      font-weight:800; letter-spacing:-0.03em; line-height:1.05;
+      color:var(--text); max-width:900px;
+    }
+    .wl-title em{font-style:normal; background: linear-gradient(135deg,var(--accent), var(--accent-2));
+                 -webkit-background-clip:text; background-clip:text; color:transparent}
+    .wl-sub{max-width:720px; font-size:17px; color:var(--text-dim); line-height:1.6}
+    .wl-ctas{display:flex; gap:12px; flex-wrap:wrap; justify-content:center; margin-top:4px}
+
+    .wl-grid{display:grid; grid-template-columns: repeat(3, 1fr); gap:18px; width:100%; margin-top:16px}
+    @media (max-width:900px){ .wl-grid{grid-template-columns:1fr} }
+    .wl-card{
+      padding:24px 26px;
+      background: var(--glass); border:1px solid var(--stroke);
+      border-radius: var(--radius-lg); color: var(--text);
+      backdrop-filter: blur(22px) saturate(160%);
+    }
+    [data-theme="light"] .wl-card{background: var(--glass); backdrop-filter:none}
+    .wl-card h3{font-size:16px; font-weight:700; margin-bottom:8px}
+    .wl-card p{color:var(--text-dim); font-size:14px; line-height:1.55}
+    .wl-card .ic{
+      width:40px; height:40px; border-radius:10px; display:grid; place-items:center;
+      background: rgba(199,154,74,.14); color:var(--accent); margin-bottom:14px;
+    }
+
+    .wl-flow{
+      width:100%; padding:30px; border-radius:var(--radius-lg);
+      background: var(--glass); border:1px solid var(--stroke);
+      backdrop-filter: blur(22px) saturate(160%); color:var(--text);
+    }
+    [data-theme="light"] .wl-flow{background: var(--glass); backdrop-filter:none}
+    .wl-flow h2{font-size:22px; margin-bottom:6px}
+    .wl-flow p.sub{color:var(--text-dim); margin-bottom:22px; font-size:14px}
+    .steps{display:grid; grid-template-columns: repeat(5, 1fr); gap:10px; align-items:flex-start}
+    @media (max-width:900px){ .steps{grid-template-columns: repeat(2, 1fr)} }
+    .step{padding:14px; border-radius:12px; background: rgba(199,154,74,.07); border:1px solid var(--stroke); text-align:center}
+    .step .num{
+      width:30px; height:30px; margin:0 auto 10px; border-radius:50%;
+      background:linear-gradient(135deg,var(--accent),var(--accent-2));
+      color:var(--accent-ink); display:grid; place-items:center;
+      font-weight:800; font-size:13px;
+    }
+    .step h4{font-size:13px; margin-bottom:4px}
+    .step p{font-size:12px; color:var(--text-dim); line-height:1.4}
+
+    .wl-faq{width:100%; display:grid; grid-template-columns: 1fr 1fr; gap:18px}
+    @media (max-width:900px){ .wl-faq{grid-template-columns:1fr} }
+    .faq-item{
+      padding:18px 20px; border-radius:14px;
+      background: var(--glass); border:1px solid var(--stroke); color:var(--text);
+      backdrop-filter: blur(22px) saturate(160%);
+    }
+    [data-theme="light"] .faq-item{background: var(--glass); backdrop-filter:none}
+    .faq-item h4{font-size:14px; margin-bottom:6px; color:var(--accent)}
+    .faq-item p{color:var(--text-dim); font-size:13.5px; line-height:1.55}
+
+    .wl-foot{color:var(--text-mute); font-size:12.5px; text-align:center; margin-top:28px}
+    .wl-foot a{color:var(--accent); text-decoration:none; font-weight:600}
+  </style>
+</head>
+<body>
+<div class="welcome">
+
+  <nav class="wl-nav">
+    <div class="wl-brand">
+        <div class="brand-logo"><img src="/static/img/nettads-logo.png" alt="NETTADS"></div>
+        <div><div class="brand-name">NETTADS</div><div class="brand-sub">ML · NET-IDS</div></div>
+    </div>
+    <div style="display:flex; gap:10px">
+      <a href="/docs" target="_blank" class="btn btn-ghost">API Docs</a>
+      <a href="/dashboard" class="btn btn-primary">Launch Dashboard →</a>
+    </div>
+  </nav>
+
+    <!-- =============== HERO (framed image + overlayed text) =============== -->
+    <section class="wl-hero-framed">
+        <!-- The image is the background of a rounded "window" -->
+        <div class="wl-hero-media" aria-hidden="true">
+            <img src="/static/img/hero.jpg" alt="" />
+            <div class="wl-hero-fade"></div>
+        </div>
+
+        <!-- The text floats on top, centred -->
+        <div class="wl-hero-content">
+            <span class="wl-badge"><span class="dot"></span> Where Machine Learning Meets Cybersecurity</span>
+            <h1 class="wl-hero-title">
+            Catch intrusions before they <em>become&nbsp;incidents</em>.
+            </h1>
+            <p class="wl-hero-sub">
+            NETTADS — the Network Traffic Analyzer &amp; Detection System —
+            watches every connection on your network, extracts behavioural features,
+            and asks two trained ML models whether what it sees is normal.
+            </p>
+            <div class="wl-ctas">
+            <a href="/dashboard" class="btn btn-primary btn-lg">Launch Dashboard →</a>
+            <a href="#how" class="btn btn-ghost btn-lg">How it works</a>
+            </div>
+        </div>
+    </section>
+
+  <section class="wl-grid">
+    <div class="wl-card">
+      <div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></div>
+      <h3>Real-time flow analysis</h3>
+      <p>Zeek inspects every packet as it crosses your sensor and summarises each conversation into a structured record — the same way enterprise IDS platforms do.</p>
+    </div>
+    <div class="wl-card">
+      <div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 1v6M12 17v6M4.22 4.22l4.24 4.24M15.54 15.54l4.24 4.24M1 12h6M17 12h6M4.22 19.78l4.24-4.24M15.54 8.46l4.24-4.24"/></svg></div>
+      <h3>Dual ML detection</h3>
+      <p>A Random Forest trained on labelled attack data flags <em>known</em> threats; an Isolation Forest trained on benign traffic flags <em>novel</em> anomalies no one has seen before.</p>
+    </div>
+    <div class="wl-card">
+      <div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2 2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5M2 12l10 5 10-5"/></svg></div>
+      <h3>Explainable alerts</h3>
+      <p>Every alert shows the probability, attack family, anomaly score, and the exact flow it came from — so you know why NETTADS fired, not just that it did.</p>
+    </div>
+  </section>
+
+  <section id="how" class="wl-flow">
+    <h2>How NETTADS works</h2>
+    <p class="sub">From raw packets to actionable alerts in under a second.</p>
+    <div class="steps">
+      <div class="step"><div class="num">1</div><h4>Capture</h4><p>Zeek sniffs packets on your interface in passive mode.</p></div>
+      <div class="step"><div class="num">2</div><h4>Summarise</h4><p>Each conversation becomes one structured flow record.</p></div>
+      <div class="step"><div class="num">3</div><h4>Featurise</h4><p>60+ numeric features are computed per flow.</p></div>
+      <div class="step"><div class="num">4</div><h4>Classify</h4><p>Random Forest + Isolation Forest score the flow.</p></div>
+      <div class="step"><div class="num">5</div><h4>Alert</h4><p>Suspicious flows stream to the dashboard instantly.</p></div>
+    </div>
+  </section>
+
+  <section class="wl-faq">
+    <div class="faq-item">
+      <h4>Who is this for?</h4>
+      <p>Security operations teams, researchers, and network admins who want ML-assisted detection without the cost of a commercial SIEM.</p>
+    </div>
+    <div class="faq-item">
+      <h4>What do I need to run it?</h4>
+      <p>A Linux sensor host (or WSL2 on Windows) with Zeek, Python, and a network interface you have permission to monitor.</p>
+    </div>
+    <div class="faq-item">
+      <h4>What attacks can it detect?</h4>
+      <p>Port scans, brute-force probes, DoS/DDoS patterns, backdoor beacons, and anomalous flows that deviate from your baseline — all trained from the ToN_IoT research dataset.</p>
+    </div>
+    <div class="faq-item">
+      <h4>Will it block attacks?</h4>
+      <p>No — NETTADS is a <strong>detection</strong> system, not a firewall. It observes and alerts. Response and blocking are left to your existing tools and playbooks.</p>
+    </div>
+  </section>
+
+  <p class="wl-foot">
+    Built with Zeek, FastAPI, scikit-learn & Chart.js ·
+    <a href="/dashboard">Open the dashboard →</a>
+  </p>
+
+</div>
+</body>
+</html>

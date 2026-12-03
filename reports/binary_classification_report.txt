@@ -1,0 +1,15 @@
+              precision    recall  f1-score   support
+
+      benign     0.9945    0.9971    0.9958     10000
+      attack     0.9991    0.9983    0.9987     32209
+
+    accuracy                         0.9980     42209
+   macro avg     0.9968    0.9977    0.9973     42209
+weighted avg     0.9980    0.9980    0.9980     42209
+
+Confusion matrix:
+[[ 9971    29]
+ [   55 32154]]
+
+ROC-AUC = 0.9999
+F1 = 0.9987

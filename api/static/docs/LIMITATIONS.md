@@ -1,0 +1,1 @@
+# Limitations\n\n- Lab-generated dataset (ToN_IoT) leads to some flow fingerprints overlapping across attack families.\n- Zeek only sees flow-level data; payload is not inspected (by design).\n- Multi-class labels are advisory; the binary verdict is the primary alert.

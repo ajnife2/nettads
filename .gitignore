@@ -1,0 +1,7 @@
+.venv/
+data/raw/
+data/pcaps/
+data/zeek_logs/
+models/*.joblib
+__pycache__/
+archive/
