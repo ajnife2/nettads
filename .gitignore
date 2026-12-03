@@ -5,3 +5,4 @@ data/zeek_logs/
 models/*.joblib
 __pycache__/
 archive/
+demo/rf_multiclass.joblib

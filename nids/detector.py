@@ -20,6 +20,10 @@ import pandas as pd
 
 from nids.features import build_features
 
+import os
+_CLOUD = os.environ.get("NETTADS_CLOUD") == "1"
+MODELS_DIR = PROJECT_ROOT / ("demo" if _CLOUD else "models")
+
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 MODELS_DIR   = PROJECT_ROOT / "models"
 

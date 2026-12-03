@@ -30,6 +30,9 @@ from nids.pipeline import Pipeline
 from nids.db import Alert, Connection, SessionLocal, init_db
 from fastapi.responses import RedirectResponse
 from fastapi import Cookie
+
+import os
+CLOUD_MODE = os.environ.get("NETTADS_CLOUD") == "1"
 # ---------------------------------------------------------------------------
 # App setup
 # ---------------------------------------------------------------------------

@@ -15,6 +15,10 @@ from __future__ import annotations
 from datetime import datetime
 from pathlib import Path
 
+import os
+_CLOUD = os.environ.get("NETTADS_CLOUD") == "1"
+DB_PATH = PROJECT_ROOT / ("demo/ids.demo.db" if _CLOUD else "data/ids.db")
+
 from sqlalchemy import (
     Column, DateTime, Float, Integer, String, Text, create_engine, Index,
 )
